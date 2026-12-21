@@ -1,8 +1,8 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # Dockerfile.sim — ROS2 sim stack runtime image
 #
-# Target: Raspberry Pi 5 running Ubuntu 25.10 server (arm64)
-# ROS2:   Jazzy Jalisco (multi-arch image includes linux/arm64)
+# Target: Laptop/PC running Ubuntu 24.04
+# ROS2:   Jazzy Jalisco
 #
 # Build context: Project-NUEVO/ repository root
 #   docker compose -f ros2_ws/docker/docker-compose.sim.yml build
@@ -23,6 +23,7 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
 # ── Core system packages ──────────────────────────────────────────────────────
+# TODO: autocompletion within container
 RUN apt-get update && apt-get install -y --no-install-recommends \
         python3-pip \
         python3-colcon-common-extensions \

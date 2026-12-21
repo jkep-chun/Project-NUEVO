@@ -30,10 +30,13 @@ services:
     ports:
       - "8000:8000"
 
+    # Volumes permit persistant data
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       # ROS workspace source — live from repo (edits take effect on restart).
       - ../../ros2_ws/src:/ros2_ws/src:ro
+      # Allow generate_model.py to persist generated XML models back to the host.
+      - ../../ros2_ws/src/mujoco_nuevo_bridge/mujoco_nuevo_bridge/models:/ros2_ws/src/mujoco_nuevo_bridge/mujoco_nuevo_bridge/models
       # Shared Python bridge runtime used by the ROS wrapper package.
       - ../../nuevo_ui/backend:/workspace/nuevo_bridge_source:ro
       # Writable runtime data for auth/users and future bridge state.
