@@ -51,9 +51,6 @@ services:
       - DISPLAY=:0
       - NUEVO_BRIDGE_SOURCE=/workspace/nuevo_bridge_source
       - NUEVO_USERS_FILE=/data/users.json
-      - NUEVO_MOCK=1
-      - NUEVO_MOCK_ODOMETRY=1
-      - NUEVO_MOCK_LIDAR=1
       # rplidar_ros requires a host library (libfastcdr) not present in the VM
       # image — exclude it from the VM build. It is built on the real RPi only.
       - NUEVO_ROS_PACKAGES=robot sensors bridge bridge_interfaces mujoco_nuevo_bridge
