@@ -15,13 +15,15 @@
 #   - Pip dep changes        → docker compose build    (rebuilds image layer)
 # ─────────────────────────────────────────────────────────────────────────────
 
+name: nuevo-sim
+
 services:
   ros2_runtime:
     build:
       context: ../..
       dockerfile: ros2_ws/docker/Dockerfile.sim
 
-    image: nuevo-ros2:latest
+    image: nuevo-sim:latest
 
     # Bridge networking + explicit port mapping so the web UI is reachable at
     # http://localhost:8000 on Mac/Windows.
@@ -48,7 +50,7 @@ services:
       - ../../ros2_ws/runtime_output:/runtime_output
 
     environment:
-      - DISPLAY=:0
+      - DISPLAY=${DISPLAY:-:0}
       - NUEVO_BRIDGE_SOURCE=/workspace/nuevo_bridge_source
       - NUEVO_USERS_FILE=/data/users.json
       # rplidar_ros requires a host library (libfastcdr) not present in the VM
